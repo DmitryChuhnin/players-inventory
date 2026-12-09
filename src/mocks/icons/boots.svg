@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="leather" x1="0" x2="1">
+      <stop offset="0" stop-color="#b8743c" />
+      <stop offset="1" stop-color="#5e3115" />
+    </linearGradient>
+  </defs>
+  <g stroke="#1a1008" stroke-width="2" stroke-linejoin="round">
+    <path d="M18 8 H38 V36 L51 42 C56 44 58 48 57 52 H14 L17 38 Z" fill="url(#leather)" />
+    <path d="M14 52 H57 V57 C57 58 56 59 55 59 H15 C14 59 13 58 13 57 Z" fill="#2b1a0f" />
+    <path d="M16 8 H40 V15 H16 Z" fill="#d49a5c" />
+    <path d="M23 21 L33 25 M23 27 L33 31 M23 33 L33 37" stroke="#e8d6b0" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M40 40 C44 42 48 44 50 47" stroke="#e8b27a" stroke-opacity="0.8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  </g>
+</svg>

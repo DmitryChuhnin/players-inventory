@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0" stop-color="#eef2f6" />
+      <stop offset="0.6" stop-color="#a9b4c0" />
+      <stop offset="1" stop-color="#5a6572" />
+    </linearGradient>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#a8642f" />
+      <stop offset="1" stop-color="#5a2e12" />
+    </linearGradient>
+  </defs>
+  <g
+    transform="translate(32 32) rotate(30) scale(0.92) translate(-32 -32)"
+    stroke="#1a1008"
+    stroke-width="2"
+    stroke-linejoin="round"
+  >
+    <rect x="29.5" y="6" width="5" height="56" rx="2" fill="url(#wood)" />
+    <path d="M29.5 50 H34.5 M29.5 54 H34.5 M29.5 58 H34.5" stroke-width="1.2" />
+    <path d="M30 13 C24 11 18 9 12 5 C7 15 7 27 12 37 C18 33 24 31 30 29 Z" fill="url(#steel)" />
+    <path d="M13 10 C10 18 10 25 13 32" stroke="#fff" stroke-opacity="0.75" stroke-width="1.5" fill="none" />
+    <path d="M34 15 L44 21 L34 27 Z" fill="url(#steel)" />
+    <rect x="28" y="11" width="8" height="20" rx="2" fill="#6b7682" />
+    <circle cx="32" cy="15" r="1.4" fill="#d9e0e8" stroke="none" />
+    <circle cx="32" cy="27" r="1.4" fill="#d9e0e8" stroke="none" />
+  </g>
+</svg>
