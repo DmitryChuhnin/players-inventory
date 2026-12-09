@@ -6,16 +6,19 @@ import InventoryTabs from '@/components/Inventory/InventoryTabs.vue'
 import { useNow } from '@/composables/useNow'
 import { INVENTORY_FILTERS, INVENTORY_CELLS_COUNT } from '@/constants/inventory.constants'
 import { useInventoryStore } from '@/stores/inventory.store'
-import type { ItemFilter } from '@/types/inventory.types'
+import type { InventoryTab, ItemFilter } from '@/types/inventory.types'
 
 const inventoryStore = useInventoryStore()
 const now = useNow()
+const activeTab = ref<InventoryTab>('backpack')
 const activeFilter = ref<ItemFilter>('all')
+
+const tabItems = computed(() => inventoryStore.itemsByTab[activeTab.value])
 
 const visibleItems = computed(() =>
   activeFilter.value === 'all'
-    ? inventoryStore.items
-    : inventoryStore.items.filter((item) => item.type === activeFilter.value),
+    ? tabItems.value
+    : tabItems.value.filter((item) => item.type === activeFilter.value),
 )
 
 const emptyCellsCount = computed(() =>
@@ -25,7 +28,7 @@ const emptyCellsCount = computed(() =>
 
 <template>
   <section class="inventory-panel">
-    <InventoryTabs class="inventory-panel__tabs" />
+    <InventoryTabs v-model="activeTab" class="inventory-panel__tabs" />
     <div class="inventory-panel__body">
       <InventoryFilters v-model="activeFilter" class="inventory-panel__filters" />
       <div class="inventory-panel__content">

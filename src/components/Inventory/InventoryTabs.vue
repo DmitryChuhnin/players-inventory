@@ -1,25 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { INVENTORY_TABS } from '@/constants/inventory.constants'
+import type { InventoryTab } from '@/types/inventory.types'
+
+const activeTab = defineModel<InventoryTab>({ required: true })
 
 defineEmits<{ close: [] }>()
-
-type Tab = 'Backpack' | 'Nexus'
-
-const tabs: Tab[] = ['Backpack', 'Nexus']
-const activeTab = ref<Tab>('Backpack')
 </script>
 
 <template>
   <div class="inventory-tabs">
     <button
-      v-for="tab in tabs"
+      v-for="(title, tab) in INVENTORY_TABS"
       :key="tab"
       type="button"
       class="inventory-tabs__tab"
       :class="{ 'inventory-tabs__tab_active': tab === activeTab }"
       @click="activeTab = tab"
     >
-      {{ tab }}
+      {{ title }}
     </button>
     <button type="button" class="inventory-tabs__close" @click="$emit('close')">
       <img src="@/assets/icons/x.svg" alt="Close" class="inventory-tabs__close-icon" />

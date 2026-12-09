@@ -9,9 +9,11 @@ const ITEMS_PER_SCENARIO = {
 
 const ACTIVE_COOLDOWN_CHANCE = 0.4
 
+let nextItemId = 1
+
 export function generateInventory(inventoryCase: string | null): InventoryItem[] {
-  return Array.from({ length: getItemsAmount(inventoryCase) }, (_, index) =>
-    createItem(index + 1, pickRandom(ITEM_CATALOG)),
+  return Array.from({ length: getItemsAmount(inventoryCase) }, () =>
+    createItem(pickRandom(ITEM_CATALOG)),
   )
 }
 
@@ -21,12 +23,12 @@ function getItemsAmount(inventoryCase: string | null) {
   return ITEMS_PER_SCENARIO.regular
 }
 
-function createItem(id: number, template: ItemTemplate): InventoryItem {
+function createItem(template: ItemTemplate): InventoryItem {
   const { name, type, icon, maxCount, maxCharges, maxCooldownSeconds } = template
   const isOnCooldown = maxCooldownSeconds !== undefined && Math.random() < ACTIVE_COOLDOWN_CHANCE
 
   return {
-    id,
+    id: nextItemId++,
     name,
     type,
     imageUrl: icon,
