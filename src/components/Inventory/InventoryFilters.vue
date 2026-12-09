@@ -15,7 +15,7 @@ const activeFilter = defineModel<ItemFilter>({ required: true })
       :class="{ 'inventory-filters__button_active': filter === activeFilter }"
       @click="activeFilter = filter"
     >
-      <img :src="icon" :alt="title" class="inventory-filters__icon" />
+      <img :src="icon" :alt="title" draggable="false" class="inventory-filters__icon" />
     </button>
   </div>
 </template>

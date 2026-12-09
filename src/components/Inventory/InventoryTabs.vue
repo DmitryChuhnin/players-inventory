@@ -20,7 +20,12 @@ defineEmits<{ close: [] }>()
       {{ title }}
     </button>
     <button type="button" class="inventory-tabs__close" @click="$emit('close')">
-      <img src="@/assets/icons/x.svg" alt="Close" class="inventory-tabs__close-icon" />
+      <img
+        src="@/assets/icons/x.svg"
+        alt="Close"
+        draggable="false"
+        class="inventory-tabs__close-icon"
+      />
     </button>
   </div>
 </template>

@@ -57,6 +57,7 @@ const emptyCellsCount = computed(() =>
   width: 100%;
   max-width: 562px;
   max-height: 100%;
+  user-select: none;
 
   &__tabs {
     flex-shrink: 0;
@@ -95,6 +96,8 @@ const emptyCellsCount = computed(() =>
   &__grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    box-sizing: content-box;
+    aspect-ratio: 5 / 8;
     min-height: 0;
     overflow-y: auto;
     border: 1px solid var(--color-gray-600);

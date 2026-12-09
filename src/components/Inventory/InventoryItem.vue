@@ -23,13 +23,18 @@ const cooldownSecondsLeft = computed(() =>
     @mousemove="tooltip.move"
     @mouseleave="tooltip.hide"
   >
-    <img :src="item.imageUrl" :alt="item.name" class="inventory-item__image" />
+    <img :src="item.imageUrl" :alt="item.name" draggable="false" class="inventory-item__image" />
     <span v-if="item.charges" class="inventory-item__charges">
       {{ item.charges }}/{{ item.maxCharges }}
     </span>
     <span v-if="item.count" class="inventory-item__count">x{{ item.count }}</span>
     <div v-if="cooldownSecondsLeft > 0" class="inventory-item__cooldown">
-      <img src="@/assets/icons/timer.svg" alt="" class="inventory-item__cooldown-icon" />
+      <img
+        src="@/assets/icons/timer.svg"
+        alt=""
+        draggable="false"
+        class="inventory-item__cooldown-icon"
+      />
       {{ cooldownSecondsLeft }}s
     </div>
   </div>

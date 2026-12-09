@@ -25,6 +25,10 @@ button {
   font: inherit;
 }
 
+html {
+  overscroll-behavior: none;
+}
+
 body {
   background: linear-gradient(300deg, var(--color-gray-950), var(--color-purple));
   color: var(--color-white);
